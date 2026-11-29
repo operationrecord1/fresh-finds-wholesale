@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { artisanSupabase, useArtisanAuth } from "@/lib/artisan-auth";
 import { formatPhoneInput, cleanPhoneInput, toE164Phone, validatePhoneNumber } from "@/lib/artisan-phone";
-import { CustomerOrderHistory } from "@/components/store/CustomerOrderHistory";
+import "@/components/store/AccountPage.css";
 
 export const Route = createFileRoute("/account")({
  head:()=>({meta:[{title:"My Account | Artisan Mart"},{name:"description",content:"Review your Artisan Mart customer account."}]}),
@@ -67,7 +67,7 @@ function Account(){
    setBusy(false);
   }
  };
- return <main className="mx-auto max-w-[920px] px-4 py-8">
+ return <main className="account-page mx-auto max-w-[920px] px-4 py-8">
   <h1 className="text-3xl font-bold text-title">My Account</h1>
   <p className="mt-2 text-sm text-muted-foreground">Signed in as {user.email}</p>
   <section className="mt-6 rounded-xl border bg-card p-6">
@@ -88,7 +88,6 @@ function Account(){
    </form>}
   </section>
   {message&&<p className="mt-3" role="status">{message}</p>}
-  <CustomerOrderHistory/>
   <button className="mt-6 rounded border px-5 py-3" onClick={()=>signOut().then(()=>navigate({to:"/login"})).catch(()=>setMessage("Could not sign out."))}>Log out</button>
  </main>;
 }
